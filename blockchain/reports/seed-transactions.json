@@ -1,0 +1,84 @@
+{
+  "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "chainId": 31337,
+  "networkName": "localhost",
+  "txRecords": [
+    {
+      "action": "Deploy Contract",
+      "actor": "Organizer Admin",
+      "txHash": "0x5413f1a94bcd0dacb5afdb5639e9bae5934a9de69aeaaaed03b654fedab2653c",
+      "blockNumber": 1,
+      "gasUsed": "3319209"
+    },
+    {
+      "action": "Authorize Partner A",
+      "actor": "Organizer",
+      "txHash": "0xc8f7627ba7b3d2ea2b058727eb48e90a509c55ed87eb6ccc748a07f212856396",
+      "blockNumber": 2,
+      "gasUsed": "75099"
+    },
+    {
+      "action": "Authorize Partner B",
+      "actor": "Organizer",
+      "txHash": "0xf66f828104ae4df5f006332004c3d70b83038b12ac1d0192a977f9a2afaae0ba",
+      "blockNumber": 3,
+      "gasUsed": "75087"
+    },
+    {
+      "action": "Authorize Gate Scanner",
+      "actor": "Organizer",
+      "txHash": "0xf64a560e043724d4b4f5d4e800471590e9a6b31293cf452aba2f4fc9d6b131d4",
+      "blockNumber": 4,
+      "gasUsed": "75043"
+    },
+    {
+      "action": "Create Event #1 (UMT Tech Summit 2026)",
+      "actor": "Organizer",
+      "txHash": "0x630afd6e77109e99e4c892bb354bac1dd4532e66127e0e2026ade8b2a852ca61",
+      "blockNumber": 5,
+      "gasUsed": "218561"
+    },
+    {
+      "action": "Create Event #2 (Lahore Cultural Night)",
+      "actor": "Organizer",
+      "txHash": "0xf344d75868f1b5c4c3ee592fa7ce0bf6ff73ac59e510c7df93f7c1ed7755966c",
+      "blockNumber": 6,
+      "gasUsed": "201485"
+    },
+    {
+      "action": "Issue TKT-1001",
+      "actor": "Partner A (BookMe.pk)",
+      "txHash": "0x90efec53f680ea17f5709167d1483bdaab111844ce8cc6eab834427ebd496b54",
+      "blockNumber": 7,
+      "gasUsed": "262581"
+    },
+    {
+      "action": "Check-In TKT-1001",
+      "actor": "Gate Scanner 1",
+      "txHash": "0x37629109b6c98a107fc3cee233377a842c8fc18fc8ba93b159834d542a5f8ba9",
+      "blockNumber": 8,
+      "gasUsed": "85079"
+    },
+    {
+      "action": "Issue TKT-1002",
+      "actor": "Partner B (UMT Box Office)",
+      "txHash": "0x72e95ed990855f7381e428e3322127e8c2148358ac1a6868c23aed8297758a43",
+      "blockNumber": 9,
+      "gasUsed": "228429"
+    },
+    {
+      "action": "Issue TKT-1003",
+      "actor": "Partner A (BookMe.pk)",
+      "txHash": "0xa004a1a279e0292603b7bc2c91b48594bd683075e8ddaf49630a75c071cb91eb",
+      "blockNumber": 10,
+      "gasUsed": "228489"
+    },
+    {
+      "action": "Issue TKT-2001",
+      "actor": "Partner B (UMT Box Office)",
+      "txHash": "0x84b08924bcb0b5a411cb4828b3e42071df77d0fdc9213ba58f6cd247cf19b97a",
+      "blockNumber": 11,
+      "gasUsed": "245493"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "sampleSize": 50,
+  "timestamp": "2026-12-02T12:39:47.786Z",
+  "evm": {
+    "avgIssueGas": 229063,
+    "avgCheckInGas": 68319,
+    "totalIssueMs": 69.8,
+    "avgIssueMs": 1.4,
+    "totalVerifyReadMs": 36.83,
+    "avgVerifyReadMs": 0.74,
+    "totalCheckInMs": 58.17,
+    "avgCheckInMs": 1.16,
+    "duplicateRejectionsConfirmed": 50,
+    "totalDupRejectMs": 56.77
+  },
+  "sqliteDb": {
+    "totalIssueMs": 0.17,
+    "avgIssueMs": 0.0033,
+    "totalVerifyReadMs": 0.09,
+    "avgVerifyReadMs": 0.0018,
+    "totalCheckInMs": 0.11,
+    "avgCheckInMs": 0.0022
+  }
+}
