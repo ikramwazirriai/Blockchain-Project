@@ -8,6 +8,7 @@
     "test": "hardhat test",
     "node": "hardhat node",
     "deploy:local": "hardhat run scripts/deploy-and-seed.js --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy-and-seed.js --network sepolia",
     "benchmark": "hardhat run scripts/benchmark-vs-db.js"
   },
   "keywords": [],
@@ -16,6 +17,7 @@
   "type": "commonjs",
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "dotenv": "^18.0.10",
     "hardhat": "^2.30.0"
   }
 }

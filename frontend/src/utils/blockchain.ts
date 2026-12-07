@@ -7,6 +7,8 @@ export const CONTRACT_ADDRESS = deployment.contractAddress;
 export const CONTRACT_CHAIN_ID = deployment.chainId;
 export const CONTRACT_ABI = deployment.abi;
 export const DEMO_ACCOUNTS = deployment.demoAccounts as DemoAccount[];
+export const NETWORK_RPC_URL = deployment.rpcUrl || LOCAL_RPC_URL;
+export const NETWORK_NAME = deployment.chainName || "Hardhat Local EVM";
 
 export type WalletMode = "local" | "metamask";
 
@@ -68,9 +70,19 @@ export async function getContractContext(mode: WalletMode, localAddress: string)
     };
   }
 
-  const provider = new ethers.JsonRpcProvider(LOCAL_RPC_URL);
+  const provider = new ethers.JsonRpcProvider(NETWORK_RPC_URL);
   const network = await provider.getNetwork();
   const blockNumber = await provider.getBlockNumber();
+  if (CONTRACT_CHAIN_ID !== 31337) {
+    return {
+      contract: new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, provider),
+      provider,
+      signerAddress: localAddress,
+      chainId: Number(network.chainId),
+      blockNumber,
+    };
+  }
+
   const signer = await provider.getSigner(localAddress);
   return {
     contract: new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer),
@@ -81,12 +93,16 @@ export async function getContractContext(mode: WalletMode, localAddress: string)
   };
 }
 
-export async function switchToHardhatInMetaMask(): Promise<void> {
+export async function switchToContractNetworkInMetaMask(): Promise<void> {
   if (!window.ethereum) throw new Error("MetaMask not found.");
+  const chainId = `0x${Number(CONTRACT_CHAIN_ID).toString(16)}`;
+  const chainName = NETWORK_NAME;
+  const rpcUrl = NETWORK_RPC_URL;
+  const blockExplorerUrls = deployment.blockExplorerUrl ? [deployment.blockExplorerUrl] : undefined;
   try {
     await window.ethereum.request({
       method: "wallet_switchEthereumChain",
-      params: [{ chainId: "0x7a69" }],
+      params: [{ chainId }],
     });
   } catch (err: unknown) {
     if ((err as { code?: number })?.code === 4902) {
@@ -94,10 +110,15 @@ export async function switchToHardhatInMetaMask(): Promise<void> {
         method: "wallet_addEthereumChain",
         params: [
           {
-            chainId: "0x7a69",
-            chainName: "Hardhat Local EVM",
-            rpcUrls: [LOCAL_RPC_URL],
-            nativeCurrency: { name: "ETH", symbol: "ETH", decimals: 18 },
+            chainId,
+            chainName,
+            rpcUrls: [rpcUrl],
+            nativeCurrency: {
+              name: CONTRACT_CHAIN_ID === 11155111 ? "SepoliaETH" : "ETH",
+              symbol: deployment.currencySymbol || "ETH",
+              decimals: 18,
+            },
+            ...(blockExplorerUrls ? { blockExplorerUrls } : {}),
           },
         ],
       });

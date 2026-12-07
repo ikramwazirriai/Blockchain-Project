@@ -3,7 +3,17 @@ const path = require("path");
 const { ethers, network } = require("hardhat");
 
 async function main() {
-  const [organizer, partnerA, partnerB, gate1, attendee1, attendee2] = await ethers.getSigners();
+  const signers = await ethers.getSigners();
+  const organizer = signers[0];
+  if (!organizer) throw new Error("No deployer is configured for this network.");
+
+  // Remote demo deployments use one MetaMask wallet for every writable role;
+  // the organizer is also authorized as a partner and verifier by the contract.
+  const partnerA = signers[1] || organizer;
+  const partnerB = signers[2] || organizer;
+  const gate1 = signers[3] || organizer;
+  const attendee1 = signers[4] || { address: "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65" };
+  const attendee2 = signers[5] || { address: "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc" };
 
   console.log("Deploying simplified EventTicketVerification to:", network.name);
 
@@ -35,9 +45,14 @@ async function main() {
     });
   }
 
-  await recordTx("Authorize Partner A", "Organizer", contract.connect(organizer).addPartner(partnerA.address));
-  await recordTx("Authorize Partner B", "Organizer", contract.connect(organizer).addPartner(partnerB.address));
-  await recordTx("Authorize Gate Scanner", "Organizer", contract.connect(organizer).addVerifier(gate1.address));
+  for (const [label, partner] of [["Partner A", partnerA], ["Partner B", partnerB]]) {
+    if (!(await contract.authorizedPartners(partner.address))) {
+      await recordTx(`Authorize ${label}`, "Organizer", contract.connect(organizer).addPartner(partner.address));
+    }
+  }
+  if (!(await contract.authorizedVerifiers(gate1.address))) {
+    await recordTx("Authorize Gate Scanner", "Organizer", contract.connect(organizer).addVerifier(gate1.address));
+  }
 
   const event1Date = Math.floor(Date.now() / 1000) + 86400 * 14;
   const event2Date = Math.floor(Date.now() / 1000) + 86400 * 28;
@@ -96,6 +111,10 @@ async function main() {
     chainId,
     contractAddress,
     deployedAt: new Date().toISOString(),
+    rpcUrl: network.name === "sepolia" ? "https://ethereum-sepolia.publicnode.com" : "http://127.0.0.1:8545",
+    chainName: network.name === "sepolia" ? "Ethereum Sepolia Testnet" : "Hardhat Local EVM",
+    currencySymbol: network.name === "sepolia" ? "SepoliaETH" : "ETH",
+    blockExplorerUrl: network.name === "sepolia" ? "https://sepolia.etherscan.io" : "",
     abi: artifact.abi,
     demoAccounts,
   };

@@ -3,6 +3,10 @@
   "chainId": 31337,
   "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
   "deployedAt": "2026-12-02T12:45:36.118Z",
+  "rpcUrl": "http://127.0.0.1:8545",
+  "chainName": "Hardhat Local EVM",
+  "currencySymbol": "ETH",
+  "blockExplorerUrl": "",
   "abi": [
     {
       "inputs": [],

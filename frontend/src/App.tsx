@@ -28,6 +28,7 @@ import {
   CONTRACT_ADDRESS,
   CONTRACT_CHAIN_ID,
   DEMO_ACCOUNTS,
+  NETWORK_NAME,
   type WalletMode,
   copyText,
   extractErrorMessage,
@@ -37,7 +38,7 @@ import {
   parseTicket,
   parseVerifyResult,
   shortAddr,
-  switchToHardhatInMetaMask,
+  switchToContractNetworkInMetaMask,
 } from "./utils/blockchain";
 
 type ActiveTab = "issue" | "gate" | "ledger";
@@ -124,9 +125,9 @@ export default function App() {
     } catch (err) {
       setConnected(false);
       setConnError(
-        walletMode === "local"
+        CONTRACT_CHAIN_ID === 31337
           ? "Local EVM node offline (expected http://127.0.0.1:8545)."
-          : extractErrorMessage(err)
+          : `${NETWORK_NAME} RPC is unavailable. ${extractErrorMessage(err)}`
       );
     } finally {
       setRefreshing(false);
@@ -150,7 +151,7 @@ export default function App() {
         return;
       }
       await window.ethereum.request({ method: "eth_requestAccounts" });
-      await switchToHardhatInMetaMask();
+      await switchToContractNetworkInMetaMask();
       setWalletMode("metamask");
     } catch (err) {
       setToast({ type: "error", text: extractErrorMessage(err) });
@@ -160,15 +161,22 @@ export default function App() {
   const selectDemoRole = (role: "ORGANIZER" | "PARTNER" | "VERIFIER" | "ATTENDEE") => {
     const match = DEMO_ACCOUNTS.find((a) => a.role === role);
     if (match) {
-      setWalletMode("local");
+      if (CONTRACT_CHAIN_ID === 31337) setWalletMode("local");
       setLocalAddress(match.address);
     }
+  };
+
+  const getWriteContractContext = async () => {
+    if (CONTRACT_CHAIN_ID !== 31337 && walletMode !== "metamask") {
+      throw new Error(`Connect MetaMask to sign transactions on ${NETWORK_NAME}.`);
+    }
+    return getContractContext(walletMode, localAddress);
   };
 
   const handleCreateEvent = async (name: string, venue: string, dateUnix: number, maxTickets: number) => {
     setBusy(true);
     try {
-      const { contract } = await getContractContext(walletMode, localAddress);
+      const { contract } = await getWriteContractContext();
       const tx = await contract.createEvent(name, venue, dateUnix, maxTickets);
       const receipt = await tx.wait();
       setToast({
@@ -186,7 +194,7 @@ export default function App() {
   const handleAddPartner = async (address: string) => {
     setBusy(true);
     try {
-      const { contract } = await getContractContext(walletMode, localAddress);
+      const { contract } = await getWriteContractContext();
       const tx = await contract.addPartner(address);
       await tx.wait();
       setToast({ type: "success", text: `Partner ${shortAddr(address)} authorized.` });
@@ -201,7 +209,7 @@ export default function App() {
   const handleAddVerifier = async (address: string) => {
     setBusy(true);
     try {
-      const { contract } = await getContractContext(walletMode, localAddress);
+      const { contract } = await getWriteContractContext();
       const tx = await contract.addVerifier(address);
       await tx.wait();
       setToast({ type: "success", text: `Verifier ${shortAddr(address)} authorized.` });
@@ -221,7 +229,7 @@ export default function App() {
   ): Promise<IssueTxReceipt | null> => {
     setBusy(true);
     try {
-      const { contract } = await getContractContext(walletMode, localAddress);
+      const { contract } = await getWriteContractContext();
       const tx = await contract.issueTicket(ticketId, eventId, owner, tier);
       const receipt = await tx.wait();
       setToast({
@@ -261,7 +269,7 @@ export default function App() {
   const handleMarkUsed = async (ticketId: string) => {
     setBusy(true);
     try {
-      const { contract } = await getContractContext(walletMode, localAddress);
+      const { contract } = await getWriteContractContext();
       const tx = await contract.verifyAndUseTicket(ticketId);
       const receipt = await tx.wait();
       const gasUsed = receipt.gasUsed.toString();
@@ -363,8 +371,20 @@ export default function App() {
                 color: "#fff",
               }}
               onClick={() => (walletMode === "local" ? void handleMetaMask() : setWalletMode("local"))}
+              title={
+                walletMode === "local"
+                  ? "Connect MetaMask to sign transactions"
+                  : "Switch back to read-only demo mode"
+              }
             >
-              <Wallet size={14} /> {walletMode === "local" ? "MetaMask" : "Demo"}
+              <Wallet size={14} />
+              {walletMode === "local"
+                ? CONTRACT_CHAIN_ID === 31337
+                  ? "MetaMask"
+                  : "Connect Wallet"
+                : CONTRACT_CHAIN_ID === 31337
+                  ? "Demo"
+                  : "Read Only"}
             </button>
 
             <button
@@ -418,7 +438,7 @@ export default function App() {
                 const active = acc.address.toLowerCase() === localAddress.toLowerCase();
                 return (
                   <button
-                    key={acc.address}
+                    key={`${acc.role}:${acc.address}`}
                     type="button"
                     className={`persona-chip ${active ? "active" : ""}`}
                     onClick={() => setLocalAddress(acc.address)}

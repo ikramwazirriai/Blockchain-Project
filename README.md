@@ -36,6 +36,24 @@ TicketChain is a streamlined, easy-to-understand Consortium EVM Blockchain-Based
 ```
 Launches the local Hardhat EVM node (`http://127.0.0.1:8545`), deploys and seeds `EventTicketVerification.sol`, and starts the React app (`http://127.0.0.1:5173`, or the next available port such as `5174` if `5173` is already in use).
 
+### Public Presentation Demo (Sepolia)
+Sepolia is Ethereum's recommended public testnet for application development. The public Netlify app can read it through the public RPC endpoint; MetaMask on Sepolia is required to sign changes. The demo deploy script uses the organizer wallet for organizer, partner, and gate actions, while sample attendees remain synthetic addresses.
+
+1. Create a dedicated test wallet for this demo and request Sepolia test ETH from an [Ethereum.org listed faucet](https://ethereum.org/developers/docs/networks/#sepolia). Do not use a wallet that holds real funds.
+2. In `blockchain`, copy `.env.example` to `.env` and set `DEPLOYER_PRIVATE_KEY` to that test wallet's private key. Keep `.env` local; never commit or share it. The Sepolia RPC URL is prefilled with the public endpoint listed in [MetaMask's network documentation](https://docs.metamask.com/embedded-wallets/connect-blockchain/evm/ethereum/).
+3. Run these commands from the repository root:
+
+   ```powershell
+   cd blockchain
+   npm ci
+   npm run deploy:sepolia
+   ```
+
+   The script deploys the contract and seeds sample events/tickets using Sepolia test ETH. It writes the real contract address and Sepolia settings to `frontend/src/contracts/deployment.json`.
+4. Commit and push the generated `deployment.json` to `main`; Netlify then rebuilds the live app. Connect MetaMask to Sepolia and click **Connect Wallet** to demonstrate organizer, ticket issuing, and gate check-in transactions.
+
+This flow publishes transactions to a public testnet and consumes faucet test ETH. It is for presentations only, not production funds or real tickets.
+
 ### Individual Commands
 ```powershell
 # Run 5 smart contract unit tests + gas report
