@@ -9,6 +9,7 @@ export const CONTRACT_ABI = deployment.abi;
 export const DEMO_ACCOUNTS = deployment.demoAccounts as DemoAccount[];
 export const NETWORK_RPC_URL = deployment.rpcUrl || LOCAL_RPC_URL;
 export const NETWORK_NAME = deployment.chainName || "Hardhat Local EVM";
+const DEPLOYMENT_FROM_BLOCK = deployment.fromBlock || 0;
 
 export type WalletMode = "local" | "metamask";
 
@@ -178,7 +179,11 @@ export async function fetchLogs(
   provider: ethers.Provider,
   contract: ethers.Contract
 ): Promise<AuditLogItem[]> {
-  const logs = await provider.getLogs({ address: CONTRACT_ADDRESS, fromBlock: 0, toBlock: "latest" });
+  const logs = await provider.getLogs({
+    address: CONTRACT_ADDRESS,
+    fromBlock: DEPLOYMENT_FROM_BLOCK,
+    toBlock: "latest",
+  });
   const items: AuditLogItem[] = [];
 
   for (const log of logs) {

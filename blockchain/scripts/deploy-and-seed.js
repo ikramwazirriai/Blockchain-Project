@@ -128,6 +128,9 @@ async function main() {
     networkName: network.name,
     chainId,
     contractAddress,
+    fromBlock: txRecords.length
+      ? Math.min(...txRecords.map((record) => record.blockNumber))
+      : Number(deployReceipt?.blockNumber || 0),
     deployedAt: new Date().toISOString(),
     rpcUrl: network.name === "sepolia" ? "https://ethereum-sepolia.publicnode.com" : "http://127.0.0.1:8545",
     chainName: network.name === "sepolia" ? "Ethereum Sepolia Testnet" : "Hardhat Local EVM",

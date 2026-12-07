@@ -2,6 +2,7 @@
   "networkName": "sepolia",
   "chainId": 11155111,
   "contractAddress": "0xe26cE8376bf6B7f4264C214D5b0CE84689875aA9",
+  "fromBlock": 12288578,
   "deployedAt": "2026-12-07T12:08:24.324Z",
   "rpcUrl": "https://ethereum-sepolia.publicnode.com",
   "chainName": "Ethereum Sepolia Testnet",
