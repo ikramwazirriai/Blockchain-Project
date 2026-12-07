@@ -7,11 +7,18 @@ const networks = {
   localhost: { url: "http://127.0.0.1:8545", chainId: 31337 },
 };
 
+const deployerPrivateKey = process.env.DEPLOYER_PRIVATE_KEY?.trim();
+const normalizedDeployerKey = deployerPrivateKey
+  ? deployerPrivateKey.startsWith("0x")
+    ? deployerPrivateKey
+    : `0x${deployerPrivateKey}`
+  : undefined;
+
 if (process.env.SEPOLIA_RPC_URL) {
   networks.sepolia = {
     url: process.env.SEPOLIA_RPC_URL,
     chainId: 11155111,
-    accounts: process.env.DEPLOYER_PRIVATE_KEY ? [process.env.DEPLOYER_PRIVATE_KEY] : [],
+    accounts: normalizedDeployerKey ? [normalizedDeployerKey] : [],
   };
 }
 

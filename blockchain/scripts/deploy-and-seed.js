@@ -15,23 +15,41 @@ async function main() {
   const attendee1 = signers[4] || { address: "0x15d34AAf54267DB7D7c367839AAf71A00a2C6A65" };
   const attendee2 = signers[5] || { address: "0x9965507D1a55bcC2695C58ba16FB37d819B0A4dc" };
 
-  console.log("Deploying simplified EventTicketVerification to:", network.name);
+  let contract;
+  let contractAddress;
+  let deployReceipt;
 
-  const Factory = await ethers.getContractFactory("EventTicketVerification");
-  const contract = await Factory.connect(organizer).deploy();
-  const deployReceipt = await contract.deploymentTransaction().wait();
-  const contractAddress = await contract.getAddress();
+  if (process.env.EXISTING_CONTRACT_ADDRESS) {
+    contractAddress = ethers.getAddress(process.env.EXISTING_CONTRACT_ADDRESS.trim());
+    if ((await ethers.provider.getCode(contractAddress)) === "0x") {
+      throw new Error(`No contract found at EXISTING_CONTRACT_ADDRESS ${contractAddress}`);
+    }
+    contract = await ethers.getContractAt("EventTicketVerification", contractAddress, organizer);
+    const existingOrganizer = await contract.organizer();
+    if (existingOrganizer.toLowerCase() !== organizer.address.toLowerCase()) {
+      throw new Error("EXISTING_CONTRACT_ADDRESS is controlled by a different organizer wallet.");
+    }
+    console.log("Resuming demo seeding on existing contract:", contractAddress);
+  } else {
+    console.log("Deploying simplified EventTicketVerification to:", network.name);
+    const Factory = await ethers.getContractFactory("EventTicketVerification");
+    contract = await Factory.connect(organizer).deploy();
+    deployReceipt = await contract.deploymentTransaction().wait();
+    contractAddress = await contract.getAddress();
+  }
   const chainId = Number((await ethers.provider.getNetwork()).chainId);
 
-  const txRecords = [
-    {
-      action: "Deploy Contract",
-      actor: "Organizer Admin",
-      txHash: deployReceipt.hash,
-      blockNumber: Number(deployReceipt.blockNumber),
-      gasUsed: deployReceipt.gasUsed.toString(),
-    },
-  ];
+  const txRecords = deployReceipt
+    ? [
+        {
+          action: "Deploy Contract",
+          actor: "Organizer Admin",
+          txHash: deployReceipt.hash,
+          blockNumber: Number(deployReceipt.blockNumber),
+          gasUsed: deployReceipt.gasUsed.toString(),
+        },
+      ]
+    : [];
 
   async function recordTx(action, actor, txPromise) {
     const tx = await txPromise;
@@ -130,7 +148,7 @@ async function main() {
     JSON.stringify({ contractAddress, chainId, networkName: network.name, txRecords }, null, 2)
   );
 
-  console.log("Deployed at:", contractAddress, "Chain ID:", chainId);
+  console.log("Contract ready at:", contractAddress, "Chain ID:", chainId);
 }
 
 main().catch((err) => {
