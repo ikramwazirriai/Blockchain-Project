@@ -996,3 +996,176 @@ tbody tr.row-interactive:hover {
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
+
+/* Small-screen layout */
+@media (max-width: 640px) {
+  .topbar-inner {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .brand {
+    gap: 9px;
+  }
+
+  .brand-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .wallet-controls {
+    width: 100%;
+    gap: 7px;
+  }
+
+  .wallet-controls > * {
+    min-height: 36px;
+  }
+
+  .pill-dark {
+    max-width: 100%;
+    font-size: 0.7rem;
+  }
+
+  .container {
+    padding: 14px 14px 32px;
+  }
+
+  .signer-deck,
+  .demo-guide,
+  .card {
+    padding: 14px;
+  }
+
+  .signer-deck-top {
+    align-items: flex-start;
+  }
+
+  .persona-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .persona-chip {
+    justify-content: center;
+    padding: 8px 7px;
+  }
+
+  .nav-tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin-bottom: 16px;
+    scrollbar-width: thin;
+  }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 9px 12px;
+    font-size: 0.82rem;
+  }
+
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .grid-3 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .kpi-card {
+    padding: 13px;
+  }
+
+  .kpi-value {
+    font-size: 1.65rem;
+  }
+
+  .kpi-label,
+  .kpi-sub {
+    font-size: 0.72rem;
+  }
+
+  .card-header,
+  .filter-bar {
+    align-items: stretch;
+  }
+
+  .filter-bar > *,
+  .search-wrap {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .seg-group {
+    justify-content: space-around;
+  }
+
+  .seg-btn {
+    flex: 1 1 auto;
+  }
+
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 560px;
+  }
+
+  .modal-backdrop {
+    align-items: flex-end;
+    padding: 10px;
+  }
+
+  .modal-card {
+    border-radius: 16px 16px 10px 10px;
+    padding: 18px;
+    max-height: 88dvh;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar-inner,
+  .container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .brand-title {
+    font-size: 1rem;
+  }
+
+  .brand-subtitle {
+    font-size: 0.68rem;
+  }
+
+  .grid-4 {
+    gap: 8px;
+  }
+
+  .kpi-card {
+    padding: 11px;
+  }
+
+  .kpi-value {
+    font-size: 1.45rem;
+  }
+
+  .alert {
+    padding: 11px;
+    gap: 8px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
