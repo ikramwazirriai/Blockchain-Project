@@ -8,11 +8,20 @@
 - Mohib Ullah (`F2023376225`)
 - M. Junaid Gulzar (`F2023376258`)
 
+**GitHub Repository:** [https://github.com/ikramwazirriai/Blockchain-Project](https://github.com/ikramwazirriai/Blockchain-Project)  
+**Live Demo:** [https://blockchain-project-98uk.netlify.app/](https://blockchain-project-98uk.netlify.app/)
+
 ---
 
 ## Project Overview
 
 TicketChain is a streamlined, easy-to-understand Consortium EVM Blockchain-Based Event Ticket Verification System built to prevent counterfeit tickets, duplicate QR reuse at venue gates, and centralized single-vendor trust bottlenecks when multiple independent ticketing partners sell event passes.
+
+### Project Objectives
+- Prevent counterfeit and duplicate event tickets with a shared blockchain record.
+- Allow authorized ticketing partners to issue tickets and gate verifiers to check them.
+- Enforce single-use entry through an atomic on-chain check-in.
+- Demonstrate the system with a local EVM and a public Sepolia testnet deployment.
 
 ### Core Features
 - **Clean Smart Contract (`EventTicketVerification.sol`, ~174 lines):**
@@ -25,6 +34,28 @@ TicketChain is a streamlined, easy-to-understand Consortium EVM Blockchain-Based
   - **Issue & Roles:** Create events, authorize partners/verifiers with live address validation, and mint unique tickets with real-time **Live QR Preview** and on-chain gas/tx receipt modal.
   - **Gate Verifier:** Drag-and-drop QR PNG dropzone + upload (`jsqr`), live webcam QR scan (`html5-qrcode`), status-coded quick-select ticket chips, fake ticket check (`TKT-FAKE-999`), single-use check-in, and duplicate EVM revert testing with session telemetry.
   - **One-Click Persona Deck & Demo Tour:** Supports **MetaMask (EIP-1193)** AND instant **Demo Signer** persona chips (`Organizer`, `Partner A`, `Partner B`, `Gate 1`, `Attendee 1/2`), plus a collapsible 4-step **Tour** walkthrough.
+
+---
+
+## Technologies and Dependencies
+
+- **Smart contract:** Solidity, Hardhat, and ethers.js
+- **Frontend:** React, TypeScript, Vite, and lucide-react
+- **Blockchain connection:** ethers.js with MetaMask (EIP-1193) or the read-only Sepolia RPC
+- **QR tickets:** `qrcode`, `jsqr`, and `html5-qrcode`
+- **Development tools:** Node.js and npm
+
+Install Node.js with npm first. The `blockchain/package-lock.json` and `frontend/package-lock.json` files pin the project dependencies. From the repository root, install them with:
+
+```powershell
+cd blockchain
+npm ci
+cd ..\frontend
+npm ci
+cd ..
+```
+
+After installing dependencies, start the local demo with `.\start-demo.ps1` from the repository root. The script expects PowerShell and starts the local Hardhat node, deploys and seeds the demo contract, and runs the frontend. For Sepolia setup, follow the separate test-wallet instructions below.
 
 ---
 
@@ -72,9 +103,21 @@ npx hardhat run scripts/benchmark-vs-db.js
 ## Deliverables & Documentation
 - **[docs/VIVA_DEFENSE_GUIDE.md](docs/VIVA_DEFENSE_GUIDE.md)** — Plain-English contract walkthrough, 2-minute live demo script, and viva Q&A.
 - **[deliverables/Phase02_Prototype_Documentation.pdf](deliverables/Phase02_Prototype_Documentation.pdf)** — Phase 02 architecture, workflow, tests, benchmark, disclosure, and live screenshots (5 pages).
-- **[deliverables/Phase03_Final_Project_Report.pdf](deliverables/Phase03_Final_Project_Report.pdf)** & **[Phase03_Final_Project_Report.docx](deliverables/Phase03_Final_Project_Report.docx)** — Final report (8 pages: Title Page + 6 content pages + IEEE References).
+- **[deliverables/Phase03_Final_Project_Report.pdf](deliverables/Phase03_Final_Project_Report.pdf)** — Final report (8 pages: Title Page + 6 content pages + IEEE References).
 - **[deliverables/Phase04_Academic_Poster_A1.pdf](deliverables/Phase04_Academic_Poster_A1.pdf)** & **[Phase04_Academic_Poster_A1.png](deliverables/Phase04_Academic_Poster_A1.png)** — Print-ready A1 landscape academic poster.
-- **[docs/diagrams/](docs/diagrams/)** — System architecture, workflow sequence, state lifecycle/privacy diagrams, benchmark chart, and UI screenshots.
+- **[docs/diagrams/](docs/diagrams/)** — System architecture, workflow sequence, on-chain/off-chain model, benchmark chart, and UI screenshots.
+
+## Project Screenshots
+
+These screenshots show the interface screens included with the project:
+
+![TicketChain event ledger and ticket dashboard](docs/diagrams/ui_1_ledger.png)
+
+![TicketChain ticket issuance form](docs/diagrams/ui_2_issue.png)
+
+![TicketChain successful QR gate verification](docs/diagrams/ui_3_gate_valid.png)
+
+![TicketChain duplicate ticket rejection](docs/diagrams/ui_4_gate_duplicate.png)
 
 ---
 
